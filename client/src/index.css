@@ -10,6 +10,7 @@
   /* Brand + ink */
   --color-brand: #ff385c;
   --color-brand-dark: #e00b41;
+  --color-rausch: #ff385c;
   --color-ink: #222222;
   --color-ink-soft: #6a6a6a;
   --color-ink-faint: #b0b0b0;
@@ -17,6 +18,9 @@
   --color-line-soft: #ebebeb;
   --color-surface: #ffffff;
   --color-surface-muted: #f7f7f7;
+  --color-grey100: #f7f7f7;
+  --color-grey200: #ebebeb;
+  --color-grey300: #e3e3e3;
 
   /* Layout */
   --spacing-page: 1280px;
