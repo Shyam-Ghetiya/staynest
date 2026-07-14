@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+
+/*
+  StayNest design tokens — the single source of truth for colour, type, radius,
+  shadow and motion. Values were derived by observing the reference's rendered
+  output, then re-expressed here under our own semantic names. Components read
+  these tokens; they never hard-code a raw hex.
+*/
+@theme {
+  /* Brand + ink */
+  --color-brand: #ff385c;
+  --color-brand-dark: #e00b41;
+  --color-ink: #222222;
+  --color-ink-soft: #6a6a6a;
+  --color-ink-faint: #b0b0b0;
+  --color-line: #dddddd;
+  --color-line-soft: #ebebeb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7f7f7;
+
+  /* Layout */
+  --spacing-page: 1280px;
+
+  /* Radius */
+  --radius-tile: 12px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+
+  /* Shadow */
+  --shadow-card: 0 6px 16px rgba(0, 0, 0, 0.12);
+  --shadow-pop: 0 2px 16px rgba(0, 0, 0, 0.12);
+
+  /* Motion — one easing everywhere, matching the reference */
+  --ease-smooth: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Type */
+  --font-sans: 'Airbnb Cereal', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Helvetica, Arial, sans-serif;
+}
+
+@font-face {
+  font-family: 'Airbnb Cereal';
+  src: url('/fonts/AirbnbCerealVF.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+/* Overlay motion */
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus rings appear only for keyboard users (see focusVisibility.ts). */
+:focus {
+  outline: none;
+}
+body.kbd-nav a:focus,
+body.kbd-nav button:focus,
+body.kbd-nav input:focus,
+body.kbd-nav [tabindex]:focus {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
