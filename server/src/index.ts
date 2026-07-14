@@ -29,3 +29,6 @@ app.get('/api/listing', async (_req, res) => {
 app.listen(PORT, () => {
   console.log(`StayNest API listening on http://localhost:${PORT}`)
 })
+
+export default app
+
