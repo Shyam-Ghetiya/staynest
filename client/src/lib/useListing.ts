@@ -13,7 +13,8 @@ export function useListing(): State {
 
   useEffect(() => {
     let live = true
-    fetch('/api/listing')
+    const apiBase = import.meta.env.VITE_API_URL || ''
+    fetch(`${apiBase}/api/listing`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         return res.json()
