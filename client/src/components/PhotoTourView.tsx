@@ -16,6 +16,8 @@ interface Props {
   onClose: () => void
   /** False while the PhotoLightbox is on top, so only the topmost dialog traps Tab. */
   trapEnabled: boolean
+  isSaved: boolean
+  onToggleSave: () => void
 }
 
 /** A single photo tile that dims on hover and opens the PhotoLightbox. */
@@ -29,7 +31,7 @@ function Tile({ src, alt, onClick, className }: { src: string; alt: string; onCl
 }
 
 /** Photo Tour overlay (View 2). URL: ?modal=PHOTO_TOUR_SCROLLABLE. Fade + slide-up. */
-export function PhotoTourView({ listing, sections, initialSectionIndex, onOpenPhoto, onClose, trapEnabled }: Props) {
+export function PhotoTourView({ listing, sections, initialSectionIndex, onOpenPhoto, onClose, trapEnabled, isSaved, onToggleSave }: Props) {
   const [visible, setVisible] = useState(false)
   const dialogRef = useRef<HTMLDivElement>(null)
   const backRef = useRef<HTMLButtonElement>(null)
@@ -80,8 +82,17 @@ export function PhotoTourView({ listing, sections, initialSectionIndex, onOpenPh
           <button type="button" aria-label="Share" className="grid h-10 w-10 place-items-center rounded-full transition-[background,scale] duration-150 ease-abnb hover:bg-grey200 active:scale-90 text-ink">
             <IconShare size={18} className="[&_svg]:!stroke-[1.4]" />
           </button>
-          <button type="button" aria-label="Save" className="grid h-10 w-10 place-items-center rounded-full transition-[background,scale] duration-150 ease-abnb hover:bg-grey200 active:scale-90 text-ink">
-            <IconHeart size={18} />
+          <button 
+            type="button" 
+            onClick={onToggleSave}
+            aria-label={isSaved ? 'Remove from saved' : 'Save to wishlist'} 
+            aria-pressed={isSaved}
+            className="grid h-10 w-10 place-items-center rounded-full transition-[background,scale] duration-150 ease-abnb hover:bg-grey200 active:scale-90 text-ink"
+          >
+            <IconHeart 
+              size={18} 
+              className={`transition-all duration-200 ${isSaved ? '[&_svg]:!fill-brand [&_svg]:!stroke-brand' : '[&_svg]:fill-none'}`}
+            />
           </button>
         </div>
       </header>

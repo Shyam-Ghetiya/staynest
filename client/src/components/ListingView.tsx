@@ -23,6 +23,7 @@ import { GoodToKnow } from './GoodToKnow'
 import { NearbyStays } from './NearbyStays'
 import { OverlayManager } from './OverlayManager'
 import { ReserveNotice } from './ReserveNotice'
+import { SaveNotice } from './SaveNotice'
 
 /**
  * Composes the full listing page. The Photo Tour / PhotoLightbox are URL-driven
@@ -30,13 +31,31 @@ import { ReserveNotice } from './ReserveNotice'
  */
 export function ListingView({ listing }: { listing: Listing }) {
   const [, setParams] = useSearchParams()
-  const [toast, setToast] = useState(false)
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [reserveToast, setReserveToast] = useState(false)
+  const [saveToast, setSaveToast] = useState<{ visible: boolean; message: string }>({ 
+    visible: false, 
+    message: '' 
+  })
+  const [isSaved, setIsSaved] = useState(false)
+  const reserveTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const showToast = () => {
-    setToast(true)
-    if (timer.current) clearTimeout(timer.current)
-    timer.current = setTimeout(() => setToast(false), 2400)
+  const showReserveToast = () => {
+    setReserveToast(true)
+    if (reserveTimer.current) clearTimeout(reserveTimer.current)
+    reserveTimer.current = setTimeout(() => setReserveToast(false), 2400)
+  }
+
+  const showSaveToast = (message: string) => {
+    setSaveToast({ visible: true, message })
+    if (saveTimer.current) clearTimeout(saveTimer.current)
+    saveTimer.current = setTimeout(() => setSaveToast({ visible: false, message: '' }), 2400)
+  }
+
+  const toggleSave = () => {
+    const newSavedState = !isSaved
+    setIsSaved(newSavedState)
+    showSaveToast(newSavedState ? 'Added to wishlist' : 'Removed from wishlist')
   }
 
   const openTour = (sectionIndex?: number) => {
@@ -53,10 +72,10 @@ export function ListingView({ listing }: { listing: Listing }) {
   return (
     <>
       <SiteHeader listing={listing} />
-      <StickyNavBar listing={listing} onReserve={showToast} />
+      <StickyNavBar listing={listing} onReserve={showReserveToast} />
 
       <main className="mx-auto max-w-page px-20 pb-24">
-        <ListingTitleBar listing={listing} />
+        <ListingTitleBar listing={listing} isSaved={isSaved} onToggleSave={toggleSave} />
         <HeroPhotoGrid listing={listing} onOpenTour={openTour} />
 
         <div className="grid grid-cols-1 gap-x-24 lg:grid-cols-[1fr_372px]">
@@ -76,7 +95,7 @@ export function ListingView({ listing }: { listing: Listing }) {
           <aside className="hidden lg:block">
             <div className="sticky top-[66px] space-y-4 pt-8">
               <PromoBanner listing={listing} />
-              <ReservePanel listing={listing} onReserve={showToast} />
+              <ReservePanel listing={listing} onReserve={showReserveToast} />
               <button
                 type="button"
                 className="mx-auto flex items-center gap-2 py-2 text-[14px] text-ink-soft underline"
@@ -95,8 +114,9 @@ export function ListingView({ listing }: { listing: Listing }) {
         <NearbyStays listing={listing} />
       </main>
 
-      <OverlayManager listing={listing} />
-      <ReserveNotice visible={toast} />
+      <OverlayManager listing={listing} isSaved={isSaved} onToggleSave={toggleSave} />
+      <ReserveNotice visible={reserveToast} />
+      <SaveNotice visible={saveToast.visible} message={saveToast.message} />
     </>
   )
 }

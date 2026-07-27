@@ -15,7 +15,15 @@ const ITEM_BASE = 1000 // offsets the flat photo index so the URL param reads ni
  * layers the PhotoLightbox on top. Driving both from the URL keeps Back/Forward and
  * shareable deep links working, as on the reference.
  */
-export function OverlayManager({ listing }: { listing: Listing }) {
+export function OverlayManager({ 
+  listing, 
+  isSaved, 
+  onToggleSave 
+}: { 
+  listing: Listing
+  isSaved: boolean
+  onToggleSave: () => void
+}) {
   const [params, setParams] = useSearchParams()
   const sections = buildTourSections(listing)
   const flat = buildFlatPhotos(listing)
@@ -90,6 +98,8 @@ export function OverlayManager({ listing }: { listing: Listing }) {
           onOpenPhoto={openPhoto}
           onClose={closeAll}
           trapEnabled={!lightboxOpen}
+          isSaved={isSaved}
+          onToggleSave={onToggleSave}
         />
       )}
       {lightboxOpen && (
